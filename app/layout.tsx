@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from 'next';
 import Providers from '@/components/Providers';
 
 export const metadata: Metadata = { title: 'Minhas Finanças' };
-export const viewport: Viewport = { themeColor: '#217a54' };
+export const viewport: Viewport = { themeColor: '#102457' };
 
 // aplica o tema salvo antes da primeira pintura, para não piscar a cor errada
 const TEMA_SCRIPT = `try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light'){document.documentElement.dataset.theme=t}}catch(e){}`;

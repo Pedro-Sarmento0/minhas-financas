@@ -1,20 +1,24 @@
 :root {
-  --bg: #f3f5f4;
+  --bg: #f4f6fb;
   --card: #ffffff;
-  --card-hover: #f6f8f7;
-  --border: #e6eae8;
-  --text: #1c211f;
-  --text-muted: #5f6b66;
-  --text-subtle: #6d7772;
-  --green: #217a54;
-  --green-dark: #1b5e42;
-  --green-soft: #e4f1ea;
+  --card-hover: #f6f8fc;
+  --border: #e3e8f1;
+  --text: #1c2332;
+  --text-muted: #5e687b;
+  --text-subtle: #707b90;
+  --brand: #102457;
+  --brand-hover: #0b1b42;
+  --brand-dark: #102457;
+  --brand-soft: #e8edf7;
+  --green: var(--brand);
+  --green-dark: var(--brand-dark);
+  --green-soft: var(--brand-soft);
   --red: #d64545;
   --red-soft: #fbecec;
   --amber: #a16207;
   --amber-soft: #fdf3e0;
-  --ink: #232826;
-  --shadow: 0 1px 2px rgba(28,33,31,0.05), 0 4px 16px rgba(28,33,31,0.05);
+  --ink: #232c3d;
+  --shadow: 0 1px 2px rgba(16,36,87,0.05), 0 4px 16px rgba(16,36,87,0.05);
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 20px;
@@ -24,45 +28,53 @@
    aplicado manualmente via data-theme="dark" (Ajustes) ou
    automaticamente pela preferência do sistema quando nada foi escolhido */
 :root[data-theme='dark'] {
-  --bg: #121614;
-  --card: #1a1f1c;
-  --card-hover: #222825;
-  --border: #2b332e;
-  --text: #e8edeb;
-  --text-muted: #a3aea8;
-  --text-subtle: #8a948e;
-  --green: #34a06f;
-  --green-dark: #2b8a5e;
-  --green-soft: #16382a;
+  --bg: #111521;
+  --card: #191f2d;
+  --card-hover: #222a3b;
+  --border: #30394c;
+  --text: #e8edf6;
+  --text-muted: #a8b2c4;
+  --text-subtle: #8d98ad;
+  --brand: #4b67a7;
+  --brand-hover: #3c5797;
+  --brand-dark: #b9c9f3;
+  --brand-soft: #252f47;
+  --green: var(--brand);
+  --green-dark: var(--brand-dark);
+  --green-soft: var(--brand-soft);
   --red: #e06767;
   --red-soft: #3b2222;
   --amber: #d6a339;
   --amber-soft: #3b3018;
-  --ink: #cfd8d2;
+  --ink: #cbd5e8;
   --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.25);
 }
-:root[data-theme='dark'] .toast { background: #0e1210; color: var(--text); }
+:root[data-theme='dark'] .toast { background: #0d111a; color: var(--text); }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #121614;
-    --card: #1a1f1c;
-    --card-hover: #222825;
-    --border: #2b332e;
-    --text: #e8edeb;
-    --text-muted: #a3aea8;
-    --text-subtle: #8a948e;
-    --green: #34a06f;
-    --green-dark: #2b8a5e;
-    --green-soft: #16382a;
+    --bg: #111521;
+    --card: #191f2d;
+    --card-hover: #222a3b;
+    --border: #30394c;
+    --text: #e8edf6;
+    --text-muted: #a8b2c4;
+    --text-subtle: #8d98ad;
+    --brand: #4b67a7;
+    --brand-hover: #3c5797;
+    --brand-dark: #b9c9f3;
+    --brand-soft: #252f47;
+    --green: var(--brand);
+    --green-dark: var(--brand-dark);
+    --green-soft: var(--brand-soft);
     --red: #e06767;
     --red-soft: #3b2222;
     --amber: #d6a339;
     --amber-soft: #3b3018;
-    --ink: #cfd8d2;
+    --ink: #cbd5e8;
     --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 4px 16px rgba(0,0,0,0.25);
   }
-  :root:not([data-theme='light']) .toast { background: #0e1210; color: var(--text); }
+  :root:not([data-theme='light']) .toast { background: #0d111a; color: var(--text); }
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -87,9 +99,18 @@ body {
   padding: 0 8px; margin-bottom: 32px;
 }
 .brand-logo {
-  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
-  background: var(--green); color: #fff;
-  display: flex; align-items: center; justify-content: center;
+  display: block; width: 72px; flex-shrink: 0;
+}
+.brand-logo img {
+  display: block; width: 100%; height: auto;
+}
+:root[data-theme='dark'] .brand-logo img {
+  filter: brightness(0) invert(1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .brand-logo img {
+    filter: brightness(0) invert(1);
+  }
 }
 .sidebar .brand small { display: block; font-size: 11px; font-weight: 400; color: var(--text-subtle); margin-top: 1px; }
 .nav-item {
@@ -269,7 +290,7 @@ tr.paid td.num { text-decoration: line-through; font-weight: 400; }
   padding: 10px 20px; border-radius: 999px; font-size: 14px;
   cursor: pointer; transition: background 0.2s; font-family: inherit;
 }
-.add-form button[type=submit]:hover { background: var(--green-dark); }
+.add-form button[type=submit]:hover { background: var(--brand-hover); }
 
 .btn-ghost {
   background: none; border: 1px solid var(--border); color: var(--text);
@@ -298,7 +319,7 @@ tr.paid td.num { text-decoration: line-through; font-weight: 400; }
   padding: 13px 26px; border-radius: 999px; font-size: 15px; cursor: pointer;
   font-family: inherit; transition: background 0.2s;
 }
-.new-month button:hover { background: var(--green-dark); }
+.new-month button:hover { background: var(--brand-hover); }
 
 .toast {
   position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
@@ -318,7 +339,7 @@ tr.paid td.num { text-decoration: line-through; font-weight: 400; }
     overflow-x: auto;
   }
   .sidebar .brand { margin-bottom: 0; font-size: 14px; padding: 0 4px; margin-right: 6px; white-space: nowrap; }
-  .brand-logo { width: 28px; height: 28px; }
+  .brand-logo { width: 58px; }
   .sidebar .brand small { display: none; }
   .nav-item, .sidebar .backup-actions button { white-space: nowrap; }
   .nav-item { width: auto; margin-bottom: 0; padding: 8px 13px; font-size: 13px; }
@@ -357,7 +378,7 @@ a.nav-item { text-decoration: none; }
   width: 100%; background: var(--green); color: #fff; border: none; padding: 11px;
   border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer; font-family: inherit;
 }
-.auth-card button[type=submit]:hover { background: var(--green-dark); }
+.auth-card button[type=submit]:hover { background: var(--brand-hover); }
 .auth-error { color: var(--red); font-size: 13px; margin-bottom: 10px; }
 
 /* orçamento */
