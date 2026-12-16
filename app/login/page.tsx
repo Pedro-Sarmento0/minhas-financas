@@ -26,11 +26,13 @@ export default function Login() {
         <h1>Minhas Finanças</h1>
         {erro && <p className="auth-error">{erro}</p>}
         <input
-          type="text"
+          type="password"
           placeholder="Seu login"
           value={login}
           onChange={e => setLogin(e.target.value)}
           autoComplete="username"
+          autoCapitalize="none"
+          spellCheck={false}
           autoFocus
           required
           minLength={3}
