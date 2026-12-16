@@ -18,7 +18,8 @@ export default function Sidebar() {
     <nav className="sidebar">
       <div className="brand">
         <span className="brand-logo">
-          <Image src="/asec-logo.png" alt="ASEC" width={797} height={279} priority />
+          <Image className="brand-logo-light" src="/asec-logo.png" alt="ASEC" width={797} height={279} priority />
+          <Image className="brand-logo-dark" src="/asec-logo-dark.png" alt="" aria-hidden width={797} height={279} priority />
         </span>
         <div>Minhas Finanças<small>controle pessoal</small></div>
       </div>
